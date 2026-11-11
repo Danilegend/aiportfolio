@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/Nav.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+---
+
+<BaseLayout
+  title="Blog — Daniel Sema"
+  description="Notes on IT support, automation, and web development by Daniel Sema."
+>
+  <Nav />
+  <main class="pt-28 pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12">
+      <a href="/" class="text-sm text-primary-light dark:text-primary-dark hover:underline">
+        <i class="fas fa-arrow-left mr-1"></i> Back to home
+      </a>
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white mt-4 mb-4">Blog</h1>
+      <p class="text-gray-600 dark:text-gray-300 max-w-2xl">
+        Notes on IT support, automation, and web development — practical write-ups
+        from what I'm learning.
+      </p>
+    </div>
+
+    {posts.length === 0 ? (
+      <p class="text-gray-500 dark:text-gray-400">No posts yet. Check back soon.</p>
+    ) : (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {posts.map((post) => (
+          <article class="bg-white dark:bg-dark-800 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all p-6 flex flex-col">
+            <a href={`/blog/${post.id}`} class="group">
+              <h2 class="text-lg font-bold text-gray-800 dark:text-white group-hover:text-primary-light dark:group-hover:text-primary-dark transition">
+                {post.data.title}
+              </h2>
+            </a>
+            <div class="text-xs text-gray-500 dark:text-gray-400 mt-2">
+              {fmtDate(post.data.date)}
+              {post.data.tags.length > 0 && <> · {post.data.tags.join(" · ")}</>}
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mt-3 flex-1">{post.data.excerpt}</p>
+            <a
+              href={`/blog/${post.id}`}
+              class="mt-4 text-sm font-medium text-primary-light dark:text-primary-dark hover:underline"
+            >
+              Read more <i class="fas fa-arrow-right ml-1"></i>
+            </a>
+          </article>
+        ))}
+      </div>
+    )}
+  </main>
+</BaseLayout>

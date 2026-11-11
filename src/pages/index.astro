@@ -1,16 +1,681 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <!-- ============================================================ -->
+  <!-- NAV (unchanged from Step 3)                                   -->
+  <!-- ============================================================ -->
+  <Nav />
+
+  <!-- ============================================================ -->
+  <!-- HERO                                                          -->
+  <!-- ============================================================ -->
+  <section id="home" class="min-h-[65vh] flex items-center pt-16 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-dark-900 dark:to-blue-900/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+        <div class="md:w-1/2">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-gray-800 dark:text-white">
+            Hi, I'm <span class="text-primary-light dark:text-primary-dark">Daniel</span>
+          </h1>
+          <h2 class="text-2xl md:text-3xl font-medium mb-6 text-gray-600 dark:text-gray-300">
+            Junior IT Support Specialist
+          </h2>
+          <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-lg">
+            Based in Vantaa, Finland. Hands-on Microsoft 365, Entra ID, Intune and Windows
+            experience, backed by web development and data analysis skills — passionate about
+            simplifying technology and delivering efficient support.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="/files/Daniel-Sema-CV.pdf" target="_blank" class="px-6 py-3 bg-primary-light dark:bg-primary-dark text-white rounded-lg font-medium hover:bg-primary-dark dark:hover:bg-blue-700 transition-colors shadow-lg">
+              Download CV <i class="fas fa-download ml-2"></i>
+            </a>
+            <a href="#contact" class="px-6 py-3 border-2 border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark rounded-lg font-medium hover:bg-primary-light/10 dark:hover:bg-blue-900/20 transition-colors">
+              Hire Me <i class="fas fa-paper-plane ml-2"></i>
+            </a>
+          </div>
+        </div>
+        <div class="md:w-1/2 flex justify-center">
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96">
+            <div class="absolute inset-0 bg-primary-light dark:bg-primary-dark rounded-full opacity-20 blur-xl"></div>
+            <div class="relative w-full h-full rounded-full overflow-hidden border-8 border-white dark:border-dark-800 shadow-2xl">
+              <img src="/images/danwithgrant.jpg" alt="Daniel Sema" class="w-full h-full object-cover object-top" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ABOUT                                                         -->
+  <!-- ============================================================ -->
+  <section id="about" class="py-20 bg-white dark:bg-dark-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+          About <span class="text-primary-light dark:text-primary-dark">Me</span>
+        </h2>
+        <div class="w-20 h-1 bg-primary-light dark:bg-primary-dark mx-auto mb-6"></div>
+      </div>
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/3 flex justify-center">
+          <div class="relative w-72 h-72 rounded-2xl overflow-hidden shadow-xl">
+            <img src="/images/danintheoffice.jpg" alt="Daniel at work" class="w-full h-full object-cover" />
+          </div>
+        </div>
+        <div class="md:w-2/3">
+          <h3 class="text-2xl font-semibold text-gray-800 dark:text-white mb-4">
+            IT Support Specialist based in Finland
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            I'm an IT professional based in Finland with a versatile skill set spanning
+            <strong>IT support</strong>, <strong>web development</strong>, and
+            <strong>data analytics</strong>. My focus is delivering efficient, human-friendly
+            tech solutions — whether triaging a help-desk ticket, deploying devices through
+            Intune, or building a small web app.
+          </p>
+          <p class="text-gray-600 dark:text-gray-300 mb-6">
+            Currently completing IT Support studies at Taitotalo (hands-on Microsoft 365,
+            Entra ID, Intune, PowerShell) after earning a Professional Diploma in Data
+            Analytics &amp; Finnish Language from Aalto University and Full-Stack Development
+            training from Metropolia. My Bachelor's in IT is from Lapland UAS.
+          </p>
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="flex items-center">
+              <i class="fas fa-graduation-cap text-primary-light dark:text-primary-dark mr-3"></i>
+              <span class="text-gray-700 dark:text-gray-300">Bachelor in IT</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-headset text-primary-light dark:text-primary-dark mr-3"></i>
+              <span class="text-gray-700 dark:text-gray-300">IT Support Specialist</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-university text-primary-light dark:text-primary-dark mr-3"></i>
+              <span class="text-gray-700 dark:text-gray-300">Aalto University</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-code text-primary-light dark:text-primary-dark mr-3"></i>
+              <span class="text-gray-700 dark:text-gray-300">Full-Stack Dev</span>
+            </div>
+          </div>
+          <a href="#contact" class="inline-block px-6 py-3 bg-primary-light dark:bg-primary-dark text-white rounded-lg font-medium hover:bg-primary-dark dark:hover:bg-blue-700 transition-colors shadow-lg">
+            Contact Me <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SKILLS                                                        -->
+  <!-- ============================================================ -->
+  <section id="skills" class="py-20 bg-gray-50 dark:bg-dark-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+          My <span class="text-primary-light dark:text-primary-dark">Skills</span>
+        </h2>
+        <div class="w-20 h-1 bg-primary-light dark:bg-primary-dark mx-auto mb-6"></div>
+        <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          Technologies and tools I work with to build solutions and support end users.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div class="bg-white dark:bg-dark-900 p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-code text-2xl text-primary-light dark:text-primary-dark mr-3"></i>
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Languages</h3>
+          </div>
+          <ul class="space-y-2">
+            <li class="flex items-center"><i class="fab fa-python text-blue-500 mr-2"></i><span class="text-gray-600 dark:text-gray-300">Python</span></li>
+            <li class="flex items-center"><i class="fab fa-js-square text-yellow-500 mr-2"></i><span class="text-gray-600 dark:text-gray-300">JavaScript</span></li>
+            <li class="flex items-center"><i class="fab fa-html5 text-orange-500 mr-2"></i><span class="text-gray-600 dark:text-gray-300">HTML5</span></li>
+            <li class="flex items-center"><i class="fab fa-css3-alt text-blue-400 mr-2"></i><span class="text-gray-600 dark:text-gray-300">CSS3</span></li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-dark-900 p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-cubes text-2xl text-primary-light dark:text-primary-dark mr-3"></i>
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Frameworks</h3>
+          </div>
+          <ul class="space-y-2">
+            <li class="flex items-center"><i class="fab fa-react text-blue-400 mr-2"></i><span class="text-gray-600 dark:text-gray-300">React</span></li>
+            <li class="flex items-center"><i class="fab fa-node-js text-green-500 mr-2"></i><span class="text-gray-600 dark:text-gray-300">Node.js</span></li>
+            <li class="flex items-center"><i class="fas fa-database text-blue-600 mr-2"></i><span class="text-gray-600 dark:text-gray-300">SQLite</span></li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-dark-900 p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-tools text-2xl text-primary-light dark:text-primary-dark mr-3"></i>
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Tools</h3>
+          </div>
+          <ul class="space-y-2">
+            <li class="flex items-center"><i class="fab fa-github text-gray-800 dark:text-gray-300 mr-2"></i><span class="text-gray-600 dark:text-gray-300">GitHub</span></li>
+            <li class="flex items-center"><i class="fas fa-bold text-purple-500 mr-2"></i><span class="text-gray-600 dark:text-gray-300">Bootstrap</span></li>
+            <li class="flex items-center"><i class="fas fa-wind text-blue-400 mr-2"></i><span class="text-gray-600 dark:text-gray-300">Tailwind</span></li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-dark-900 p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-chart-bar text-2xl text-primary-light dark:text-primary-dark mr-3"></i>
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Data Analysis</h3>
+          </div>
+          <ul class="space-y-2">
+            <li class="flex items-center"><i class="fas fa-chart-pie text-green-500 mr-2"></i><span class="text-gray-600 dark:text-gray-300">Visualization</span></li>
+            <li class="flex items-center"><i class="fas fa-file-excel text-green-600 mr-2"></i><span class="text-gray-600 dark:text-gray-300">Excel</span></li>
+            <li class="flex items-center"><i class="fas fa-book text-orange-500 mr-2"></i><span class="text-gray-600 dark:text-gray-300">Jupyter</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 bg-white dark:bg-dark-900 p-6 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center">
+          <i class="fas fa-headset text-primary-light dark:text-primary-dark mr-3"></i>
+          IT Support Focus
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm px-3 py-1 rounded-full">Windows 10/11</span>
+          <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm px-3 py-1 rounded-full">Microsoft 365</span>
+          <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm px-3 py-1 rounded-full">Entra ID</span>
+          <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm px-3 py-1 rounded-full">Intune</span>
+          <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm px-3 py-1 rounded-full">Autopilot</span>
+          <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm px-3 py-1 rounded-full">PowerShell</span>
+          <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm px-3 py-1 rounded-full">TCP/IP &amp; DNS</span>
+          <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm px-3 py-1 rounded-full">OS Ticket</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PROJECTS                                                      -->
+  <!-- ============================================================ -->
+  <section id="projects" class="py-20 bg-white dark:bg-dark-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+          My <span class="text-primary-light dark:text-primary-dark">Projects</span>
+        </h2>
+        <div class="w-20 h-1 bg-primary-light dark:bg-primary-dark mx-auto mb-6"></div>
+        <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          Selected work that shows my range across IT, web, and data.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Project 1 -->
+        <article class="bg-white dark:bg-dark-800 rounded-xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+                 alt="Document management system" loading="lazy"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex justify-between items-start mb-2 gap-2">
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white">Document Management System</h3>
+              <span class="bg-primary-light/10 dark:bg-primary-dark/20 text-primary-light dark:text-primary-dark text-xs font-medium px-2.5 py-0.5 rounded whitespace-nowrap">Web</span>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-4 flex-1">
+              University coursework: a web-based document management system for staff and
+              students, with back-end improvements that boosted processing speed and stability.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">PHP</span>
+              <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">SQL</span>
+              <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">HTML/CSS</span>
+            </div>
+            <div class="flex justify-between items-center mt-auto">
+              <a href="https://danilegend.github.io/Metropolia_portfolio_project1/" target="_blank" rel="noopener"
+                 class="text-primary-light dark:text-primary-dark hover:underline flex items-center">
+                <i class="fas fa-external-link-alt mr-2"></i> View
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="bg-white dark:bg-dark-800 rounded-xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=800&q=80"
+                 alt="Data analytics dashboard" loading="lazy"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex justify-between items-start mb-2 gap-2">
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white">Data Analytics Dashboard</h3>
+              <span class="bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 text-xs font-medium px-2.5 py-0.5 rounded whitespace-nowrap">Data</span>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-4 flex-1">
+              Python + SQL analytics dashboard that extracts insights and displays them through
+              a lightweight HTML/CSS/JavaScript front-end.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">Python</span>
+              <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">SQL</span>
+              <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">JavaScript</span>
+            </div>
+            <div class="flex justify-between items-center mt-auto">
+              <a href="https://github.com/Danilegend" target="_blank" rel="noopener"
+                 class="text-primary-light dark:text-primary-dark hover:underline flex items-center">
+                <i class="fab fa-github mr-2"></i> Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="bg-white dark:bg-dark-800 rounded-xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80"
+                 alt="PowerShell home lab" loading="lazy"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex justify-between items-start mb-2 gap-2">
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white">Home PC Maintenance</h3>
+              <span class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 text-xs font-medium px-2.5 py-0.5 rounded whitespace-nowrap">IT Support</span>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300 mb-4 flex-1">
+              Automated troubleshooting and maintenance scripts (PowerShell) for a personal
+              Windows home lab — network checks, disk clean-up, and system health reports.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">PowerShell</span>
+              <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">Windows 11</span>
+            </div>
+            <div class="flex justify-between items-center mt-auto">
+              <a href="https://github.com/Danilegend" target="_blank" rel="noopener"
+                 class="text-primary-light dark:text-primary-dark hover:underline flex items-center">
+                <i class="fab fa-github mr-2"></i> Code
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="https://github.com/Danilegend" target="_blank" rel="noopener"
+           class="inline-block px-6 py-3 border-2 border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark rounded-lg font-medium hover:bg-primary-light/10 dark:hover:bg-blue-900/20 transition-colors">
+          View All on GitHub <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- EXPERIENCE                                                    -->
+  <!-- ============================================================ -->
+  <section id="experience" class="py-20 bg-gray-50 dark:bg-dark-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+          Work <span class="text-primary-light dark:text-primary-dark">Experience</span>
+        </h2>
+        <div class="w-20 h-1 bg-primary-light dark:bg-primary-dark mx-auto mb-6"></div>
+        <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          My professional journey through IT support, freelance work, and logistics.
+        </p>
+      </div>
+
+      <div class="relative">
+        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-gray-200 dark:bg-gray-700 transform -translate-x-1/2"></div>
+
+        <div class="space-y-8 md:space-y-16">
+          <!-- Item 1 -->
+          <div class="relative md:w-1/2 md:ml-auto md:pl-16">
+            <div class="hidden md:block absolute top-2 -left-3 w-6 h-6 rounded-full bg-primary-light dark:bg-primary-dark border-4 border-gray-50 dark:border-dark-800"></div>
+            <div class="bg-white dark:bg-dark-900 p-6 rounded-xl shadow-lg">
+              <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white">IT Support Trainee</h3>
+                <span class="bg-primary-light/10 dark:bg-primary-dark/20 text-primary-light dark:text-primary-dark text-xs font-medium px-2.5 py-0.5 rounded">2025 – Present</span>
+              </div>
+              <h4 class="text-lg font-medium text-gray-600 dark:text-gray-300 mb-3">Taitotalo · Helsinki, Finland</h4>
+              <p class="text-gray-600 dark:text-gray-300 mb-4">
+                First-line support in lab simulations — resolving 20+ user issues weekly
+                (login, updates, printers, peripherals). Administer basics in Entra ID and
+                deploy devices via Intune / Autopilot. Handled tickets in OS Ticket and
+                performed basic networking/DNS troubleshooting.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">Microsoft 365</span>
+                <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">Entra ID</span>
+                <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">Intune</span>
+                <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">OS Ticket</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="relative md:w-1/2 md:mr-auto md:pr-16">
+            <div class="hidden md:block absolute top-2 -right-3 w-6 h-6 rounded-full bg-primary-light dark:bg-primary-dark border-4 border-gray-50 dark:border-dark-800"></div>
+            <div class="bg-white dark:bg-dark-900 p-6 rounded-xl shadow-lg">
+              <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white">Freelance IT / Web Support</h3>
+                <span class="bg-primary-light/10 dark:bg-primary-dark/20 text-primary-light dark:text-primary-dark text-xs font-medium px-2.5 py-0.5 rounded">2023 – Present</span>
+              </div>
+              <h4 class="text-lg font-medium text-gray-600 dark:text-gray-300 mb-3">Self-employed · Vantaa, Finland</h4>
+              <p class="text-gray-600 dark:text-gray-300 mb-4">
+                Developed and maintained client-side/server-side web apps for small clients,
+                improving usability and reducing load times by ~25%. Provided remote technical
+                setup and troubleshooting for hardware and software issues.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">HTML/CSS/JS</span>
+                <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">PHP</span>
+                <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">Remote Support</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="relative md:w-1/2 md:ml-auto md:pl-16">
+            <div class="hidden md:block absolute top-2 -left-3 w-6 h-6 rounded-full bg-primary-light dark:bg-primary-dark border-4 border-gray-50 dark:border-dark-800"></div>
+            <div class="bg-white dark:bg-dark-900 p-6 rounded-xl shadow-lg">
+              <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white">Logistics Assistant</h3>
+                <span class="bg-primary-light/10 dark:bg-primary-dark/20 text-primary-light dark:text-primary-dark text-xs font-medium px-2.5 py-0.5 rounded">2012 – 2023</span>
+              </div>
+              <h4 class="text-lg font-medium text-gray-600 dark:text-gray-300 mb-3">Loni Palvelut Oy · Finland</h4>
+              <p class="text-gray-600 dark:text-gray-300 mb-4">
+                Operated in high-pressure logistics environments, building reliability and
+                customer-oriented problem-solving skills that translate directly to IT support.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">Customer Service</span>
+                <span class="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs px-3 py-1 rounded-full">Operations</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- EDUCATION                                                     -->
+  <!-- ============================================================ -->
+  <section id="education" class="py-20 bg-white dark:bg-dark-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+          My <span class="text-primary-light dark:text-primary-dark">Education</span>
+        </h2>
+        <div class="w-20 h-1 bg-primary-light dark:bg-primary-dark mx-auto mb-6"></div>
+        <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          Academic background that shaped my technical and analytical skills.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-gray-50 dark:bg-dark-800 p-8 rounded-xl shadow-lg">
+          <div class="flex items-start mb-6">
+            <div class="bg-primary-light dark:bg-primary-dark p-3 rounded-lg text-white mr-6">
+              <i class="fas fa-university text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-1">Taitotalo</h3>
+              <p class="text-gray-600 dark:text-gray-300 mb-2">2025 – Present</p>
+              <h4 class="text-lg font-medium text-primary-light dark:text-primary-dark">IT Support</h4>
+            </div>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300">
+            Advancing expertise in Help Desk and system administration: hands-on technical
+            support, network fundamentals, cybersecurity basics.
+          </p>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-dark-800 p-8 rounded-xl shadow-lg">
+          <div class="flex items-start mb-6">
+            <div class="bg-primary-light dark:bg-primary-dark p-3 rounded-lg text-white mr-6">
+              <i class="fas fa-university text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-1">Aalto University</h3>
+              <p class="text-gray-600 dark:text-gray-300 mb-2">2024</p>
+              <h4 class="text-lg font-medium text-primary-light dark:text-primary-dark">Data Analytics &amp; Finnish Language</h4>
+            </div>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300">
+            Professional Diploma. Data analysis techniques, machine learning fundamentals,
+            and Finnish language proficiency.
+          </p>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-dark-800 p-8 rounded-xl shadow-lg">
+          <div class="flex items-start mb-6">
+            <div class="bg-primary-light dark:bg-primary-dark p-3 rounded-lg text-white mr-6">
+              <i class="fas fa-graduation-cap text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-1">Metropolia University of Applied Sciences</h3>
+              <p class="text-gray-600 dark:text-gray-300 mb-2">2023 – 2024</p>
+              <h4 class="text-lg font-medium text-primary-light dark:text-primary-dark">Full-Stack Development</h4>
+            </div>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300">
+            Web development and system design coursework, combined with part-time IT support
+            work.
+          </p>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-dark-800 p-8 rounded-xl shadow-lg">
+          <div class="flex items-start mb-6">
+            <div class="bg-primary-light dark:bg-primary-dark p-3 rounded-lg text-white mr-6">
+              <i class="fas fa-graduation-cap text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-1">Lapland UAS</h3>
+              <p class="text-gray-600 dark:text-gray-300 mb-2">2008 – 2013</p>
+              <h4 class="text-lg font-medium text-primary-light dark:text-primary-dark">Bachelor in Information Technology</h4>
+            </div>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300">
+            Comprehensive IT education: programming, databases, web development, and system
+            design.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CONTACT                                                       -->
+  <!-- ============================================================ -->
+  <section id="contact" class="py-20 bg-gray-50 dark:bg-dark-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+          Get In <span class="text-primary-light dark:text-primary-dark">Touch</span>
+        </h2>
+        <div class="w-20 h-1 bg-primary-light dark:bg-primary-dark mx-auto mb-6"></div>
+        <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          Have a project in mind or want to discuss potential opportunities? Reach out.
+        </p>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-8 lg:gap-12">
+        <!-- Form -->
+        <div class="md:w-1/2">
+          <form id="contact-form" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="sr-only">Your Name</label>
+                <input type="text" id="name" name="from_name" required placeholder="Your Name"
+                       class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark bg-white dark:bg-dark-900 text-gray-800 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 transition-all" />
+              </div>
+              <div>
+                <label for="email" class="sr-only">Your Email</label>
+                <input type="email" id="email" name="from_email" required placeholder="Your Email"
+                       class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark bg-white dark:bg-dark-900 text-gray-800 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 transition-all" />
+              </div>
+            </div>
+            <div>
+              <label for="subject" class="sr-only">Subject</label>
+              <input type="text" id="subject" name="subject" required placeholder="Subject"
+                     class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark bg-white dark:bg-dark-900 text-gray-800 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 transition-all" />
+            </div>
+            <div>
+              <label for="message" class="sr-only">Your Message</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Your Message"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark bg-white dark:bg-dark-900 text-gray-800 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 transition-all"></textarea>
+            </div>
+            <button type="submit"
+                    class="w-full px-6 py-3 bg-primary-light dark:bg-primary-dark text-white rounded-lg font-medium hover:bg-primary-dark dark:hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl">
+              Send Message <i class="fas fa-paper-plane ml-2"></i>
+            </button>
+            <div id="form-success" class="hidden p-4 text-sm text-green-700 bg-green-100 rounded-lg dark:bg-green-900/30 dark:text-green-300">
+              <i class="fas fa-check-circle mr-2"></i> Message sent successfully!
+            </div>
+          </form>
+        </div>
+
+        <!-- Info -->
+        <div class="md:w-1/2">
+          <div class="bg-white dark:bg-dark-900 p-8 rounded-xl shadow-lg h-full">
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div class="bg-primary-light/10 dark:bg-primary-dark/20 p-3 rounded-lg text-primary-light dark:text-primary-dark mr-4">
+                  <i class="fas fa-map-marker-alt text-lg"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Location</h4>
+                  <p class="text-gray-600 dark:text-gray-300">Vantaa, Finland</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-primary-light/10 dark:bg-primary-dark/20 p-3 rounded-lg text-primary-light dark:text-primary-dark mr-4">
+                  <i class="fas fa-envelope text-lg"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Email</h4>
+                  <a href="mailto:dansema2001@yahoo.com" class="text-gray-600 dark:text-gray-300 hover:text-primary-light dark:hover:text-primary-dark">dansema2001@yahoo.com</a>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-primary-light/10 dark:bg-primary-dark/20 p-3 rounded-lg text-primary-light dark:text-primary-dark mr-4">
+                  <i class="fas fa-phone-alt text-lg"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Phone</h4>
+                  <a href="tel:+358445287978" class="text-gray-600 dark:text-gray-300 hover:text-primary-light dark:hover:text-primary-dark">+358 44 528 7978</a>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-primary-light/10 dark:bg-primary-dark/20 p-3 rounded-lg text-primary-light dark:text-primary-dark mr-4">
+                  <i class="fas fa-clock text-lg"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Working Hours</h4>
+                  <p class="text-gray-600 dark:text-gray-300">Mon–Fri: 9am – 5pm</p>
+                </div>
+              </div>
+              <div class="pt-6 border-t border-gray-200 dark:border-gray-700">
+                <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Follow Me</h4>
+                <div class="flex space-x-4">
+                  <a href="https://www.linkedin.com/in/daniel-sema/" target="_blank" rel="noopener" aria-label="LinkedIn"
+                     class="w-10 h-10 flex items-center justify-center rounded-full bg-primary-light/10 dark:bg-primary-dark/20 text-primary-light dark:text-primary-dark hover:bg-primary-light hover:text-white dark:hover:bg-primary-dark transition">
+                    <i class="fab fa-linkedin-in"></i>
+                  </a>
+                  <a href="https://github.com/Danilegend" target="_blank" rel="noopener" aria-label="GitHub"
+                     class="w-10 h-10 flex items-center justify-center rounded-full bg-primary-light/10 dark:bg-primary-dark/20 text-primary-light dark:text-primary-dark hover:bg-primary-light hover:text-white dark:hover:bg-primary-dark transition">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                        -->
+  <!-- ============================================================ -->
+  <footer class="bg-gradient-to-br from-blue-500 to-indigo-400 text-white pt-12 pb-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+        <div>
+          <h3 class="text-2xl font-bold">Daniel Sema</h3>
+          <p class="mt-3 text-indigo-100">
+            Junior IT Support Specialist based in Finland.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold mb-3">Quick Links</h4>
+          <ul class="space-y-1 text-indigo-100">
+            <li><a href="#home" class="hover:text-white transition">Home</a></li>
+            <li><a href="#about" class="hover:text-white transition">About</a></li>
+            <li><a href="#skills" class="hover:text-white transition">Skills</a></li>
+            <li><a href="#projects" class="hover:text-white transition">Projects</a></li>
+            <li><a href="#experience" class="hover:text-white transition">Experience</a></li>
+            <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold mb-3">Contact</h4>
+          <p class="text-indigo-100">dansema2001@yahoo.com</p>
+          <p class="text-indigo-100">+358 44 528 7978</p>
+          <div class="flex justify-center md:justify-start space-x-4 mt-4">
+            <a href="https://www.linkedin.com/in/daniel-sema/" target="_blank" rel="noopener" class="hover:text-white transition" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in text-lg"></i>
+            </a>
+            <a href="https://github.com/Danilegend" target="_blank" rel="noopener" class="hover:text-white transition" aria-label="GitHub">
+              <i class="fab fa-github text-lg"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-indigo-300 mt-10 pt-4 text-center text-sm text-indigo-50">
+        &copy; {new Date().getFullYear()} Daniel Sema. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- EmailJS form handler                                          -->
+  <!-- ============================================================ -->
+  <script is:inline src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script is:inline>
+    window.addEventListener("load", function () {
+      if (typeof emailjs === "undefined") return;
+      emailjs.init({ publicKey: "IvGXqvA3pjqbgSnxS" });
+
+      var form = document.getElementById("contact-form");
+      if (!form) return;
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        var original = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+
+        emailjs
+          .sendForm("service_njeclwg", "template_ul5j2wl", form)
+          .then(function () {
+            var ok = document.getElementById("form-success");
+            if (ok) {
+              ok.classList.remove("hidden");
+              setTimeout(function () { ok.classList.add("hidden"); }, 3000);
+            }
+            form.reset();
+          })
+          .catch(function (err) {
+            console.error(err);
+            alert("Something went wrong. Please try again.");
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.innerHTML = original;
+          });
+      });
+    });
+  </script>
+
+  <!-- Mobile menu -->
+  
+</BaseLayout>

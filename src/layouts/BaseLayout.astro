@@ -1,0 +1,77 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Daniel Sema — Junior IT Support Specialist",
+  description = "Junior IT Support Specialist in Vantaa, Finland. Microsoft 365, Entra ID, Intune, Windows, PowerShell.",
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.url} />
+    <link rel="icon" type="image/png" href="/public/favicon.png" />
+
+    <!-- Open Graph (LinkedIn, Facebook, WhatsApp) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:site_name" content="Daniel Sema" />
+    <meta property="og:image" content={`${Astro.site}images/og-cover.jpg`} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${Astro.site}images/og-cover.png`} />
+
+    <!-- RSS autodiscovery -->
+    <link rel="alternate" type="application/rss+xml" title="Daniel Sema — Blog" href="/rss.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Lyro / Tidio chat widget -->
+     <script is:inline src="//code.tidio.co/xplbamsw57hjwjaoa8tdwzmoi3zrt6ib.js" async></script>
+
+    <!-- Prevent dark-mode flash -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem("darkMode");
+          if (saved === "true") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+   
+
+  <body class="font-poppins">
+    <slot />
+    <script>
+      document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.documentElement.classList.toggle("dark");
+          localStorage.setItem(
+            "darkMode",
+            String(document.documentElement.classList.contains("dark")),
+          );
+        });
+      });
+    </script>
+  </body>
+</html>

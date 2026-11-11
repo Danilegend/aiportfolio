@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Poppins', sans-serif;
+    @apply bg-slate-50 text-slate-800 transition-colors;
+  }
+  .dark body {
+    @apply bg-dark-900 text-slate-50;
+  }
+}
+/* =========================================================
+   Markdown / blog post prose
+   ========================================================= */
+.prose-custom {
+  @apply text-gray-700 dark:text-gray-300 leading-relaxed;
+}
+.prose-custom h2 {
+  @apply text-2xl font-bold text-gray-800 dark:text-white mt-10 mb-4;
+}
+.prose-custom h3 {
+  @apply text-xl font-semibold text-gray-800 dark:text-white mt-8 mb-3;
+}
+.prose-custom p {
+  @apply mb-4;
+}
+.prose-custom ul,
+.prose-custom ol {
+  @apply mb-4 pl-6 space-y-1;
+}
+.prose-custom ul {
+  @apply list-disc;
+}
+.prose-custom ol {
+  @apply list-decimal;
+}
+.prose-custom a {
+  @apply text-primary-light dark:text-primary-dark underline hover:no-underline;
+}
+.prose-custom strong {
+  @apply font-semibold text-gray-900 dark:text-white;
+}
+.prose-custom blockquote {
+  @apply border-l-4 border-primary-light dark:border-primary-dark pl-4 italic text-gray-600 dark:text-gray-400 my-4;
+}
+.prose-custom code {
+  @apply bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+.prose-custom pre {
+  @apply bg-gray-900 dark:bg-black text-gray-100 p-4 rounded-lg overflow-x-auto my-6 text-sm;
+}
+.prose-custom pre code {
+  @apply bg-transparent text-inherit p-0;
+}
+.prose-custom hr {
+  @apply my-8 border-gray-200 dark:border-gray-700;
+}

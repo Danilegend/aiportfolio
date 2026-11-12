@@ -1,5 +1,7 @@
 ---
 cover: "/images/blog/networking-pic.jpg"
+featured: true
+category: "Networking"
 title: "My First Network Lab: Setting Up a Home Router"
 date: 2025-11-15
 tags: ["Networking", "Home Lab"]

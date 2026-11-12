@@ -1,5 +1,6 @@
 ---
 cover: "/images/blog/triage-flow.jpg"
+category: "Networking"
 title: "How I Triage a First-Line Support Ticket"
 date: 2025-09-12
 tags: ["IT Support", "Workflow"]

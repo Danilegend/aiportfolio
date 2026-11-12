@@ -1,5 +1,6 @@
 ---
 cover: "/images/blog/powershell-pic.jpg"
+category: "Networking"
 title: "My PowerShell Home Lab: Five Scripts I Actually Use"
 date: 2025-09-03
 tags: ["PowerShell", "Windows", "Home Lab"]

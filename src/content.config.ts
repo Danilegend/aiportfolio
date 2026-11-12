@@ -9,6 +9,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     excerpt: z.string(),
     cover: z.string().optional(),
+    category: z.string().optional(), // NEW: e.g., "Networking", "IT Support"
+    featured: z.boolean().default(false), // NEW: marks the hero post
     draft: z.boolean().default(false),
   }),
 });

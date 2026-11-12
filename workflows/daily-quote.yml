@@ -1,0 +1,34 @@
+name: Daily Quote Updater
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # daily at 06:00 UTC (8–9 AM in Finland)
+  workflow_dispatch:       # allows manual trigger from the Actions tab
+
+jobs:
+  update-quote:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write      # required to push the updated JSON back
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch quote of the day
+        run: |
+          set -e
+          QUOTE_JSON=$(curl -sf https://zenquotes.io/api/today) || exit 0
+          mkdir -p src/data
+          echo "$QUOTE_JSON" | jq '.[0] | {text: .q, author: .a, date: .d}' > src/data/daily-quote.json
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/daily-quote.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update daily quote"
+            git push
+          else
+            echo "No change — skipping commit."
+          fi

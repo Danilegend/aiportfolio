@@ -12,7 +12,7 @@ jobs:
       contents: write      # required to push the updated JSON back
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Fetch quote of the day
         run: |

@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Quote from "../components/Quote.astro";
+import { activeDirectoryImage, helpdeskImage, portfolioImage } from "../data/project-images";
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
@@ -244,10 +245,10 @@ import Nav from "../components/Nav.astro";
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <!-- Project 1 -->
         <article class="bg-white dark:bg-dark-800 rounded-xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col">
-          <div class="h-48 overflow-hidden bg-white">
-            <img src="https://github.com/user-attachments/assets/bf012d0b-3612-4fbc-a082-04f87b776b54"
-                 alt="Network diagram from Daniel's Active Directory home lab" loading="lazy"
-                 class="w-full h-full object-contain transition-transform duration-500 hover:scale-105" />
+          <div class="h-48 overflow-hidden">
+            <img src={activeDirectoryImage}
+                 alt="Illustration of a company server connected to user computers" loading="lazy"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
           </div>
           <div class="p-6 flex flex-col flex-1">
             <div class="flex justify-between items-start mb-2 gap-2">
@@ -277,8 +278,10 @@ import Nav from "../components/Nav.astro";
 
         <!-- Project 2 -->
         <article class="bg-white dark:bg-dark-800 rounded-xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col">
-          <div class="h-48 flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-dark-900 dark:to-blue-900/20">
-            <i class="fas fa-headset text-6xl text-primary-light dark:text-primary-dark"></i>
+          <div class="h-48 overflow-hidden">
+            <img src={helpdeskImage}
+                 alt="Illustration of a friendly IT helpdesk support person with a headset" loading="lazy"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
           </div>
           <div class="p-6 flex flex-col flex-1">
             <div class="flex justify-between items-start mb-2 gap-2">
@@ -306,8 +309,10 @@ import Nav from "../components/Nav.astro";
 
         <!-- Project 3 -->
         <article class="bg-white dark:bg-dark-800 rounded-xl overflow-hidden shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col">
-          <div class="h-48 flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-dark-900 dark:to-blue-900/20">
-            <i class="fas fa-globe text-6xl text-primary-light dark:text-primary-dark"></i>
+          <div class="h-48 overflow-hidden">
+            <img src={portfolioImage}
+                 alt="Illustration of a portfolio website on a laptop and phone" loading="lazy"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
           </div>
           <div class="p-6 flex flex-col flex-1">
             <div class="flex justify-between items-start mb-2 gap-2">

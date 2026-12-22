@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Quote from "../components/Quote.astro";
+import GitHubActivity from "../components/GitHubActivity.astro";
 import { activeDirectoryImage, helpdeskImage, portfolioImage } from "../data/project-images";
 
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -226,6 +227,9 @@ import Nav from "../components/Nav.astro";
 
   <!-- Daily Quote (updated every day by GitHub Actions) -->
   <Quote />
+
+  <!-- GitHub Activity (contribution graph, refreshed at every daily build) -->
+  <GitHubActivity />
 
   <!-- ============================================================ -->
   <!-- PROJECTS                                                      -->

@@ -1,0 +1,150 @@
+---
+// GitHub Activity — built from Daniel's public GitHub contribution calendar.
+// Fetched at build time. The Daily Quote commit rebuilds the site every day,
+// so this graph refreshes daily with no token and no third-party service.
+// If GitHub cannot be reached during a build, the section simply hides
+// instead of breaking the build.
+
+const USERNAME = "Danilegend";
+
+type Day = { date: string; level: number };
+
+let days: Day[] = [];
+let total = 0;
+
+try {
+  const res = await fetch(`https://github.com/users/${USERNAME}/contributions`, {
+    headers: { "User-Agent": "Mozilla/5.0 (portfolio build)" },
+  });
+  if (res.ok) {
+    const html = await res.text();
+    const byDate = new Map<string, number>();
+    for (const tag of html.match(/<td[^>]*ContributionCalendar-day[^>]*>/g) ?? []) {
+      const d = tag.match(/data-date="([^"]+)"/);
+      const l = tag.match(/data-level="(\d)"/);
+      if (d && l) byDate.set(d[1], Number(l[1]));
+    }
+    days = [...byDate.entries()]
+      .map(([date, level]) => ({ date, level }))
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const totalMatch = html.replace(/\s+/g, " ").match(/([\d,]+) contributions in the last year/);
+    if (totalMatch) total = Number(totalMatch[1].replace(/,/g, ""));
+  }
+} catch {
+  days = [];
+}
+
+// Current streak: consecutive active days ending today (or yesterday,
+// if today's commit has not landed yet at build time).
+let streak = 0;
+if (days.length) {
+  const levelOf = new Map(days.map((d) => [d.date, d.level]));
+  const cursor = new Date();
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  if (!levelOf.get(iso(cursor))) cursor.setUTCDate(cursor.getUTCDate() - 1);
+  while (levelOf.get(iso(cursor))) {
+    streak += 1;
+    cursor.setUTCDate(cursor.getUTCDate() - 1);
+  }
+}
+
+const activeDays = days.filter((d) => d.level > 0).length;
+
+// Arrange into week columns (Sunday first), like GitHub.
+const weeks: (Day | null)[][] = [];
+if (days.length) {
+  let week: (Day | null)[] = Array(new Date(days[0].date + "T00:00:00Z").getUTCDay()).fill(null);
+  for (const day of days) {
+    week.push(day);
+    if (week.length === 7) {
+      weeks.push(week);
+      week = [];
+    }
+  }
+  if (week.length) {
+    while (week.length < 7) week.push(null);
+    weeks.push(week);
+  }
+}
+
+const levelColors = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
+const updated = new Date().toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Helsinki",
+});
+---
+
+{days.length > 0 && (
+  <section id="github-activity" class="py-20 bg-white dark:bg-dark-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+          GitHub <span class="text-primary-light dark:text-primary-dark">Activity</span>
+        </h2>
+        <div class="w-20 h-1 bg-primary-light dark:bg-primary-dark mx-auto mb-6"></div>
+        <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          I learn and build every day. This is my real GitHub contribution
+          graph — it updates automatically, every day.
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto bg-gray-50 dark:bg-dark-800 rounded-2xl shadow-lg p-6 sm:p-8">
+        <div class="grid grid-cols-3 gap-4 text-center mb-8">
+          <div>
+            <p class="text-3xl sm:text-4xl font-bold text-green-600 dark:text-green-400">{total.toLocaleString("en-GB")}</p>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">contributions in the last year</p>
+          </div>
+          <div>
+            <p class="text-3xl sm:text-4xl font-bold text-green-600 dark:text-green-400">{streak}</p>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">day current streak 🔥</p>
+          </div>
+          <div>
+            <p class="text-3xl sm:text-4xl font-bold text-green-600 dark:text-green-400">{activeDays}</p>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">active days</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <div class="flex gap-[3px] min-w-[720px]" role="img" aria-label={`GitHub contribution graph for ${USERNAME}: ${total} contributions in the last year, ${streak} day streak`}>
+            {weeks.map((week) => (
+              <div class="flex flex-col gap-[3px]">
+                {week.map((day) =>
+                  day ? (
+                    <div
+                      class="w-[11px] h-[11px] rounded-[2px]"
+                      style={`background-color:${levelColors[day.level]}`}
+                      title={`${day.date}${day.level ? " — active" : ""}`}
+                    />
+                  ) : (
+                    <div class="w-[11px] h-[11px]" />
+                  )
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-4 text-sm text-gray-500 dark:text-gray-400">
+          <span>Updated {updated} · refreshes daily</span>
+          <span class="flex items-center gap-1">
+            Less
+            {levelColors.map((c) => (
+              <span class="inline-block w-[11px] h-[11px] rounded-[2px]" style={`background-color:${c}`}></span>
+            ))}
+            More
+          </span>
+          <a
+            href={`https://github.com/${USERNAME}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-primary-light dark:text-primary-dark font-medium hover:underline"
+          >
+            See it on GitHub <i class="fab fa-github ml-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

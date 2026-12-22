@@ -33,6 +33,13 @@ const fmtDate = (d: Date) =>
         {fmtDate(post.data.date)}
         {post.data.tags.length > 0 && <> · {post.data.tags.join(" · ")}</>}
       </div>
+      {post.data.cover && (
+        <img
+          src={post.data.cover}
+          alt={post.data.title}
+          class="w-full rounded-2xl mb-8 object-cover"
+        />
+      )}
       <div class="prose-custom">
         <Content />
       </div>

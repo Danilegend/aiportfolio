@@ -1,0 +1,84 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 5299 >>
+stream
+BT /F2 16 Tf 45 800 Td (DANIEL SEMA) Tj ET
+BT /F2 10 Tf 45 780.8 Td (Junior IT Support Specialist | Windows, Microsoft 365, Entra ID, Intune) Tj ET
+BT /F1 9 Tf 45 767.5999999999999 Td (Vantaa, Finland | +358 44 528 7978 | dansema2001@yahoo.com) Tj ET
+BT /F1 9 Tf 45 755.3999999999999 Td (LinkedIn: linkedin.com/in/daniel-sema | Portfolio: dani-sema.netlify.app | GitHub:) Tj ET
+BT /F1 9 Tf 45 743.1999999999998 Td (github.com/Danilegend) Tj ET
+BT /F2 11 Tf 45 724.9999999999998 Td (SUMMARY) Tj ET
+BT /F1 9 Tf 45 710.7999999999997 Td (Junior IT Support Specialist with a Bachelor's degree in Information Technology and a completed) Tj ET
+BT /F1 9 Tf 45 698.5999999999997 Td (Taitotalo ICT qualification in technical and systems support \(115/145 competence points, 2026\).) Tj ET
+BT /F1 9 Tf 45 686.3999999999996 Td (Hands-on lab experience with Windows, Microsoft 365, Entra ID, Intune, Active Directory and) Tj ET
+BT /F1 9 Tf 45 674.1999999999996 Td (helpdesk ticketing, backed by web development and data analytics studies. Based in Vantaa,) Tj ET
+BT /F1 9 Tf 45 661.9999999999995 Td (available for service desk and on-site support roles in the Helsinki area and remotely.) Tj ET
+BT /F2 11 Tf 45 643.7999999999995 Td (SKILLS) Tj ET
+BT /F1 9 Tf 45 629.5999999999995 Td (Windows 10/11, Microsoft 365 \(Outlook, Teams, OneDrive\), Entra ID, Intune, Autopilot, Windows) Tj ET
+BT /F1 9 Tf 45 617.3999999999994 Td (Server / Active Directory, Group Policy, PowerShell, osTicket helpdesk ticketing, printers and) Tj ET
+BT /F1 9 Tf 45 605.1999999999994 Td (peripherals, TCP/IP and DNS troubleshooting, remote support, HTML/CSS, JavaScript, PHP, SQL,) Tj ET
+BT /F1 9 Tf 45 592.9999999999993 Td (Python, Git/GitHub) Tj ET
+BT /F2 11 Tf 45 574.7999999999993 Td (EXPERIENCE) Tj ET
+BT /F2 10 Tf 45 560.5999999999992 Td (IT Support Training and Final Project - Taitotalo, Helsinki | 2025-2026) Tj ET
+BT /F1 9 Tf 45 547.3999999999992 Td (- Resolved first-line support cases in lab simulations: login errors, updates, printers and) Tj ET
+BT /F1 9 Tf 45 535.1999999999991 Td (peripherals.) Tj ET
+BT /F1 9 Tf 45 522.9999999999991 Td (- Administered user and group basics in Microsoft Entra ID; supported Outlook, Teams and) Tj ET
+BT /F1 9 Tf 45 510.7999999999991 Td (OneDrive.) Tj ET
+BT /F1 9 Tf 45 498.5999999999991 Td (- Practised device deployment with Intune/Autopilot and Azure fundamentals \(VMs, VNets, NSGs\).) Tj ET
+BT /F1 9 Tf 45 486.3999999999991 Td (- Documented and escalated tickets in osTicket; networking/DNS troubleshooting and endpoint) Tj ET
+BT /F1 9 Tf 45 474.19999999999914 Td (security checks.) Tj ET
+BT /F1 9 Tf 45 461.99999999999915 Td (- Final project: documented Active Directory environment in VMware for a fictional 50-user) Tj ET
+BT /F1 9 Tf 45 449.79999999999916 Td (company - Windows Server 2022, users/groups, Group Policy, PowerShell user creation, domain-) Tj ET
+BT /F1 9 Tf 45 437.59999999999917 Td (joined workstation.) Tj ET
+BT /F2 10 Tf 45 425.3999999999992 Td (Freelance IT and Web Support - Self-employed, Vantaa | 2023-Present) Tj ET
+BT /F1 9 Tf 45 412.1999999999992 Td (- Built and maintained websites/web apps for small clients \(HTML/CSS/JavaScript, PHP, SQL\).) Tj ET
+BT /F1 9 Tf 45 399.9999999999992 Td (- Provided remote technical setup and troubleshooting for hardware and software issues.) Tj ET
+BT /F1 9 Tf 45 387.7999999999992 Td (- Built and maintain own portfolio site \(Astro, Netlify\) and technical blog with automated) Tj ET
+BT /F1 9 Tf 45 375.5999999999992 Td (publishing \(GitHub Actions\).) Tj ET
+BT /F2 10 Tf 45 363.39999999999924 Td (Logistics Assistant - Loni Palvelut Oy, Finland | 2012-2023) Tj ET
+BT /F1 9 Tf 45 350.19999999999925 Td (- Reliable operations work in high-pressure environments; customer-oriented problem solving) Tj ET
+BT /F1 9 Tf 45 337.99999999999926 Td (transferable to IT support.) Tj ET
+BT /F2 11 Tf 45 319.7999999999993 Td (EDUCATION) Tj ET
+BT /F1 9 Tf 45 305.5999999999993 Td (- Taitotalo, Helsinki - ICT qualification, partial \(115/145 competence points\), completed 2026.) Tj ET
+BT /F1 9 Tf 45 293.3999999999993 Td (Technical support services \(45\), systems support \(45\), ICT basic tasks \(25\).) Tj ET
+BT /F1 9 Tf 45 281.1999999999993 Td (- Metropolia UAS, open studies - Microsoft Azure Fundamentals and Windows PowerShell, passed) Tj ET
+BT /F1 9 Tf 45 268.9999999999993 Td (2025-2026; earlier web development and Git studies \(29 credits\), 2022-2023.) Tj ET
+BT /F1 9 Tf 45 256.79999999999933 Td (- Aalto University Executive Education - Professional Diploma in Data Analytics and Finnish) Tj ET
+BT /F1 9 Tf 45 244.59999999999934 Td (Language, 25 ECTS, 2024. Entrepreneurial Mindset and Self-Leadership online course, 1 ECTS,) Tj ET
+BT /F1 9 Tf 45 232.39999999999935 Td (2024.) Tj ET
+BT /F1 9 Tf 45 220.19999999999936 Td (- Lapland University of Applied Sciences - Bachelor's Degree in Information Technology \(240) Tj ET
+BT /F1 9 Tf 45 207.99999999999937 Td (ECTS\), completed 2013.) Tj ET
+BT /F2 11 Tf 45 189.7999999999994 Td (CERTIFICATES) Tj ET
+BT /F1 9 Tf 45 175.5999999999994 Td (Responsive Web Design, freeCodeCamp \(2022\) | Python Essentials, Cisco \(2022\)) Tj ET
+BT /F2 11 Tf 45 157.3999999999994 Td (LANGUAGES) Tj ET
+BT /F1 9 Tf 45 143.19999999999942 Td (Amharic - Native | English - C1 | Finnish - B1) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000005602 00000 n 
+0000005672 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+5747
+%%EOF

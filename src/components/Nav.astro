@@ -2,15 +2,14 @@
 const pathname = Astro.url.pathname;
 const isHome = pathname === "/" || pathname === "";
 const prefix = isHome ? "" : "/";
-const isBlog = pathname.startsWith("/blog");
 
-const links = [
+const links: { href: string; label: string; active?: boolean; external?: boolean }[] = [
   { href: `${prefix}#home`, label: "Home" },
   { href: `${prefix}#about`, label: "About" },
   { href: `${prefix}#services`, label: "Services" },
   { href: `${prefix}#skills`, label: "Skills" },
   { href: `${prefix}#projects`, label: "Projects" },
-  { href: "/blog", label: "Blog", active: isBlog },
+  { href: "https://danilegend.github.io/blog-supply-chain/blog/", label: "Blog", external: true },
   { href: `${prefix}#experience`, label: "Experience" },
   { href: `${prefix}#contact`, label: "Contact" },
 ];
@@ -26,6 +25,8 @@ const links = [
         {links.map((l) => (
           <a
             href={l.href}
+            target={l.external ? "_blank" : undefined}
+            rel={l.external ? "noopener noreferrer" : undefined}
             aria-current={l.active ? "page" : undefined}
             class:list={[
               "transition-colors",
@@ -54,6 +55,8 @@ const links = [
       {links.map((l) => (
         <a
           href={l.href}
+          target={l.external ? "_blank" : undefined}
+          rel={l.external ? "noopener noreferrer" : undefined}
           class:list={[
             "block px-3 py-2 rounded-md text-base font-medium",
             l.active
